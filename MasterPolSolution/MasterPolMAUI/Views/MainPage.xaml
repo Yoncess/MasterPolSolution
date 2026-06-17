@@ -1,0 +1,147 @@
+﻿<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MasterPolMAUI.MainPage"
+    BackgroundColor="#FFFFFF">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <Grid
+            Grid.Row="0"
+            Padding="24,14"
+            ColumnDefinitions="Auto,*,Auto"
+            BackgroundColor="#FFFFFF">
+
+            <Image
+                Source="logo.png"
+                WidthRequest="52"
+                HeightRequest="52"
+                Aspect="AspectFit"
+                VerticalOptions="Center" />
+
+            <Label
+                Grid.Column="1"
+                Text="Партнеры"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="Black"
+                Margin="16,0,0,0"
+                VerticalOptions="Center" />
+
+            <Button
+                Grid.Column="2"
+                Text="Добавить партнера"
+                BackgroundColor="#67BA80"
+                TextColor="Black"
+                Padding="12,8"
+                VerticalOptions="Center"
+                Clicked="AddPartner_Clicked" />
+
+        </Grid>
+
+        <ActivityIndicator
+            Grid.Row="1"
+            IsRunning="{Binding IsLoading}"
+            IsVisible="{Binding IsLoading}"
+            Color="#67BA80"
+            Margin="0,8" />
+
+        <CollectionView
+            Grid.Row="2"
+            ItemsSource="{Binding Partners}"
+            Margin="14,8,14,14">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border
+                        Stroke="#707070"
+                        StrokeThickness="1"
+                        BackgroundColor="#F4E8D3"
+                        Padding="28,14"
+                        Margin="0,0,0,14">
+
+                        <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+
+                            <VerticalStackLayout
+                                Grid.Column="0"
+                                Spacing="2">
+
+                                <Label
+                                    FontSize="18"
+                                    TextColor="Black">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding PartnerTypeName}" />
+                                            <Span Text=" | " />
+                                            <Span Text="{Binding Name}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <Label
+                                    Text="{Binding DirectorFullName}"
+                                    FontSize="14"
+                                    TextColor="Black" />
+
+                                <Label
+                                    Text="{Binding Phone}"
+                                    FontSize="14"
+                                    TextColor="Black" />
+
+                                <Label
+                                    Text="{Binding Rating, StringFormat='Рейтинг: {0}'}"
+                                    FontSize="14"
+                                    TextColor="Black" />
+
+                            </VerticalStackLayout>
+
+                            <Label
+                                Grid.Column="1"
+                                Text="{Binding Discount, StringFormat='{0}%'}"
+                                FontSize="18"
+                                TextColor="Black"
+                                Margin="40,0,28,0"
+                                VerticalOptions="Start" />
+
+                            <Button
+                                Grid.Column="2"
+                                Text="📋"
+                                WidthRequest="56"
+                                HeightRequest="56"
+                                FontSize="22"
+                                Padding="0"
+                                BackgroundColor="#F4E8D3"
+                                BorderColor="#67BA80"
+                                BorderWidth="2"
+                                TextColor="Black"
+                                CornerRadius="12"
+                                VerticalOptions="Center"
+                                Clicked="HistoryPartner_Clicked" />
+
+                            <Button
+                                Grid.Column="3"
+                                Text="✏️"
+                                WidthRequest="56"
+                                HeightRequest="56"
+                                FontSize="22"
+                                Padding="0"
+                                Margin="10,0,0,0"
+                                BackgroundColor="#67BA80"
+                                TextColor="Black"
+                                CornerRadius="12"
+                                VerticalOptions="Center"
+                                Clicked="EditPartner_Clicked" />
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,91 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MasterPolMAUI.Views.PartnerHistoryPage"
+    BackgroundColor="#FFFFFF">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <Grid
+            Grid.Row="0"
+            Padding="24,14"
+            ColumnDefinitions="*,Auto"
+            BackgroundColor="#FFFFFF">
+
+            <Label
+                Text="{Binding PageTitle}"
+                FontSize="26"
+                FontAttributes="Bold"
+                TextColor="Black"
+                VerticalOptions="Center" />
+
+            <Button
+                Grid.Column="1"
+                Text="Назад"
+                BackgroundColor="#F4E8D3"
+                TextColor="Black"
+                Clicked="Back_Clicked" />
+
+        </Grid>
+
+        <ActivityIndicator
+            Grid.Row="1"
+            IsRunning="{Binding IsLoading}"
+            IsVisible="{Binding IsLoading}"
+            Color="#67BA80"
+            Margin="0,8" />
+
+        <CollectionView
+            Grid.Row="2"
+            ItemsSource="{Binding History}"
+            Margin="14">
+
+            <CollectionView.EmptyView>
+                <Label
+                    Text="История реализации продукции отсутствует."
+                    FontSize="18"
+                    TextColor="Black"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border
+                        Stroke="#707070"
+                        StrokeThickness="1"
+                        BackgroundColor="#F4E8D3"
+                        Padding="20"
+                        Margin="0,0,0,12">
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <Label
+                                Text="{Binding ProductName}"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="Black" />
+
+                            <Label
+                                Text="{Binding Quantity, StringFormat='Количество: {0}'}"
+                                FontSize="15"
+                                TextColor="Black" />
+
+                            <Label
+                                Text="{Binding SaleDate, StringFormat='Дата продажи: {0:dd.MM.yyyy}'}"
+                                FontSize="15"
+                                TextColor="Black" />
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

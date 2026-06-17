@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MasterPolAPI/MasterPolAPI.csproj" />
+  <Project Path="MasterPolMAUI/MasterPolMAUI.csproj" />
+</Solution>
